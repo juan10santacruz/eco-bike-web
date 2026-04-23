@@ -1,0 +1,243 @@
+/**
+ * ============================================================================
+ * Navbar.css — Estilos del componente de navegación
+ * ============================================================================
+ * 
+ * METODOLOGÍA BEM (Block Element Modifier)
+ * -----------------------------------------
+ * Usamos la convención BEM para nombrar las clases CSS:
+ * 
+ * - Block (Bloque): El componente principal → .navbar
+ * - Element (Elemento): Parte del bloque → .navbar__logo, .navbar__menu
+ * - Modifier (Modificador): Variante del bloque → .navbar--scrolled
+ * 
+ * Ventajas de BEM:
+ * - Nombres descriptivos que explican qué hace cada clase
+ * - Evita conflictos de nombres entre componentes
+ * - Hace el CSS más mantenible y predecible
+ * ============================================================================
+ */
+
+/* ============================================================================
+   NAVBAR — Barra de navegación principal
+   ============================================================================
+   position: fixed → Se queda fija en la parte superior al hacer scroll.
+   z-index alto → Se muestra por encima de todo el contenido.
+   transition → Animación suave al cambiar entre estados.
+   ============================================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-sticky);
+  padding: var(--space-4) 0;
+  transition: all var(--transition-base);
+  /* Inicialmente transparente - se hace sólido al scrollear */
+  background: transparent;
+}
+
+/* Estado "scrolled" — Cuando el usuario baja en la página */
+.navbar--scrolled {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-green);
+  padding: var(--space-3) 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ============================================================================
+   CONTENEDOR del Navbar
+   ============================================================================
+   display: flex → Alinea los hijos en una fila horizontal.
+   justify-content: space-between → Logo a la izquierda, menú a la derecha.
+   align-items: center → Centra verticalmente.
+   ============================================================================ */
+.navbar__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+/* ============================================================================
+   LOGO
+   ============================================================================ */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.navbar__logo:hover {
+  transform: scale(1.05);
+}
+
+/* "ECO" — en verde neón */
+.navbar__logo-eco {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+/* "BIKER" — en blanco */
+.navbar__logo-biker {
+  color: var(--white-pure);
+}
+
+/* Ícono de rayo */
+.navbar__logo-dot {
+  font-size: var(--text-lg);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+
+/* ============================================================================
+   MENÚ DE NAVEGACIÓN
+   ============================================================================
+   En desktop: flexbox horizontal con gap entre items.
+   En mobile: se transforma en un panel lateral (ver media queries).
+   ============================================================================ */
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navbar__item {
+  position: relative;
+}
+
+/* Cada link del menú */
+.navbar__link {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white-pure);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  transition: color var(--transition-base);
+  position: relative;
+}
+
+/* Hover: el texto se vuelve verde neón */
+.navbar__link:hover {
+  color: var(--neon-green);
+}
+
+/* Línea verde animada debajo del link al hacer hover */
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green-glow);
+  transition: width var(--transition-base);
+  border-radius: var(--radius-full);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+
+/* ============================================================================
+   BOTÓN HAMBURGUESA (solo mobile)
+   ============================================================================
+   Consiste en 3 líneas que se animan para formar una X.
+   display: none en desktop, se muestra en mobile.
+   ============================================================================ */
+.navbar__hamburger {
+  display: none;          /* Oculto en desktop */
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-2);
+  cursor: pointer;
+  z-index: var(--z-modal);
+}
+
+/* Cada línea del hamburger */
+.navbar__hamburger-line {
+  width: 25px;
+  height: 2px;
+  background: var(--white);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+/* Animación: Hamburger → X */
+/* Primera línea: rota 45° y se mueve abajo */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+  background: var(--neon-green);
+}
+
+/* Segunda línea: desaparece */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* Tercera línea: rota -45° y se mueve arriba */
+.navbar__hamburger--open .navbar__hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: var(--neon-green);
+}
+
+
+/* ============================================================================
+   RESPONSIVE — Mobile (menos de 768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  /* Mostrar el botón hamburguesa */
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* El menú se convierte en un panel lateral de pantalla completa */
+  .navbar__menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 75%;
+    max-width: 300px;
+    height: 100vh;                     /* Altura completa de la pantalla */
+    flex-direction: column;            /* Items verticales */
+    justify-content: center;
+    gap: var(--space-8);
+    background: rgba(255, 255, 255, 0.98);
+    border-left: 1px solid var(--border-green);
+    padding: var(--space-16) var(--space-8);
+    
+    /* Transición de deslizamiento */
+    transform: translateX(100%);       /* Fuera de pantalla por defecto */
+    transition: transform var(--transition-base);
+    z-index: calc(var(--z-modal) - 1);
+    
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Cuando el menú está abierto, desliza a la vista */
+  .navbar__menu--open {
+    transform: translateX(0);
+  }
+
+  /* Links más grandes en mobile para mejor usabilidad táctil */
+  .navbar__link {
+    font-size: var(--text-sm);
+    padding: var(--space-3) 0;
+  }
+}

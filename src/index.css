@@ -1,0 +1,470 @@
+/**
+ * ============================================================================
+ * index.css — SISTEMA DE DISEÑO GLOBAL DE ECO BIKER
+ * ============================================================================
+ * 
+ * Este archivo contiene TODOS los estilos globales de la aplicación.
+ * Está organizado en las siguientes secciones:
+ * 
+ * 1. CUSTOM PROPERTIES (Variables CSS)
+ * 2. CSS RESET (Normalización de estilos)
+ * 3. TIPOGRAFÍA BASE
+ * 4. UTILIDADES (Clases reutilizables)
+ * 5. ANIMACIONES (@keyframes)
+ * 6. SCROLLBAR PERSONALIZADO
+ * 
+ * ¿QUÉ SON LAS CUSTOM PROPERTIES (VARIABLES CSS)?
+ * ------------------------------------------------
+ * Son valores reutilizables definidos con el prefijo "--".
+ * Se declaran en :root (que es el elemento <html>) para que estén
+ * disponibles en TODA la aplicación.
+ * 
+ * Se usan con var(--nombre-variable).
+ * Ejemplo: color: var(--neon-green);
+ * 
+ * Ventaja: Si quieres cambiar un color en toda la app, solo cambias
+ * el valor de la variable en un lugar.
+ * ============================================================================
+ */
+
+/* ============================================================================
+   1. CUSTOM PROPERTIES — Tokens de diseño
+   ============================================================================
+   Aquí definimos TODOS los valores de diseño como variables.
+   Esto se llama "Design Tokens" en la industria.
+   
+   Beneficios:
+   - Consistencia: Todos los componentes usan los mismos colores/espaciados
+   - Mantenibilidad: Cambiar un color actualiza toda la app
+   - Documentación: Los nombres describen el propósito del valor
+   ============================================================================ */
+:root {
+  /* --- Colores de Fondo --- */
+  --bg-dark: #f5f5f5;               /* Fondo principal - gris claro */
+  --bg-card: #ffffff;               /* Fondo de tarjetas y paneles */
+  --bg-card-hover: #fafafa;         /* Fondo de tarjetas al pasar el mouse */
+  --bg-glass: rgba(255, 255, 255, 0.85); /* Fondo con efecto glassmorphism */
+  --bg-modal: rgba(0, 0, 0, 0.6);   /* Fondo oscuro detrás del modal */
+
+  /* --- Colores de Acento --- */
+  --neon-green: #00c9a7;             /* Verde menta principal - amigable */
+  --neon-green-dim: #00b395;         /* Verde menta más oscuro para hover */
+  --neon-green-glow: rgba(0, 201, 167, 0.3);  /* Verde con transparencia para brillos */
+  --neon-green-subtle: rgba(0, 201, 167, 0.1); /* Verde muy sutil para fondos */
+
+  /* --- Colores de Texto --- */
+  --white: #4a4a4a;                  /* Texto principal - gris oscuro */
+  --white-pure: #111111;             /* Títulos - casi negro */
+  --true-white: #ffffff;             /* Blanco real para botones */
+  --gray: #666666;                   /* Texto secundario */
+  --gray-light: #999999;            /* Texto terciario */
+  --gray-dark: #e5e5e5;             /* Bordes sutiles - gris claro */
+
+  /* --- Bordes --- */
+  --border-green: rgba(0, 201, 167, 0.3);  /* Borde menta sutil */
+  --border-green-hover: rgba(0, 201, 167, 0.6); /* Borde menta al hacer hover */
+
+  /* --- Tipografía --- */
+  --font-heading: 'Orbitron', sans-serif;  /* Fuente para títulos */
+  --font-body: 'Inter', sans-serif;         /* Fuente para texto */
+
+  /* --- Tamaños de Fuente --- */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+
+  /* --- Espaciado --- */
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.25rem;    /* 20px */
+  --space-6: 1.5rem;     /* 24px */
+  --space-8: 2rem;       /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+
+  /* --- Bordes Redondeados --- */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;   /* Circular */
+
+  /* --- Transiciones --- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  --shadow-neon: 0 0 20px var(--neon-green-glow);
+  --shadow-neon-strong: 0 0 40px var(--neon-green-glow), 0 0 80px rgba(57, 255, 20, 0.2);
+
+  /* --- Z-Index (capas de profundidad) --- */
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 100;
+  --z-modal: 1000;
+  --z-tooltip: 10000;
+
+  /* --- Ancho máximo del contenido --- */
+  --max-width: 1200px;
+  --max-width-sm: 800px;
+}
+
+
+/* ============================================================================
+   2. CSS RESET — Normalización de estilos del navegador
+   ============================================================================
+   Cada navegador tiene estilos por defecto diferentes (márgenes, paddings, etc.)
+   El "reset" elimina esas diferencias para que nuestra app se vea igual en todos.
+   
+   ¿POR QUÉ ES IMPORTANTE?
+   Sin reset, un <h1> podría tener márgenes diferentes en Chrome vs Firefox.
+   Con reset, nosotros controlamos TODOS los estilos desde cero.
+   ============================================================================ */
+
+/* Reset universal: Elimina márgenes y paddings de TODOS los elementos */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Hace que padding y border se incluyan en el width/height */
+}
+
+/* Scroll suave al hacer clic en enlaces de ancla (#seccion) */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Compensa la altura del navbar fijo */
+}
+
+/* Estilos base del body */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--white);
+  line-height: 1.6;                /* Altura de línea - mejora la legibilidad */
+  -webkit-font-smoothing: antialiased;  /* Suaviza las fuentes en Safari/Chrome */
+  -moz-osx-font-smoothing: grayscale;   /* Suaviza las fuentes en Firefox Mac */
+  overflow-x: hidden;                    /* Evita scroll horizontal no deseado */
+}
+
+
+/* ============================================================================
+   3. TIPOGRAFÍA BASE
+   ============================================================================ */
+
+/* Todos los encabezados usan la fuente futurista Orbitron */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--white-pure);
+}
+
+/* Links sin subrayado por defecto */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Imágenes responsivas por defecto */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Listas sin bullets por defecto */
+ul, ol {
+  list-style: none;
+}
+
+/* Botones sin estilos del navegador */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+
+
+/* ============================================================================
+   4. UTILIDADES — Clases reutilizables
+   ============================================================================
+   Estas clases se pueden aplicar a cualquier elemento para lograr
+   efectos comunes sin repetir código CSS.
+   ============================================================================ */
+
+/* Contenedor centrado con ancho máximo */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Título de sección con línea verde decorativa */
+.section-title {
+  font-size: var(--text-4xl);
+  text-align: center;
+  margin-bottom: var(--space-4);
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* La línea verde debajo de los títulos de sección */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--neon-green);
+  margin: var(--space-4) auto 0;
+  box-shadow: var(--shadow-neon);
+  border-radius: var(--radius-full);
+}
+
+/* Subtítulo de sección */
+.section-subtitle {
+  text-align: center;
+  color: var(--gray);
+  font-size: var(--text-lg);
+  max-width: 600px;
+  margin: 0 auto var(--space-12);
+}
+
+/* Efecto de brillo neón en texto - ajustado para mejor legibilidad */
+.neon-text {
+  color: var(--neon-green-dim);
+  text-shadow: 
+    0 0 4px rgba(0, 201, 167, 0.3);
+}
+
+/* Botón primario con efecto neón */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  background: transparent;
+  border: 2px solid var(--neon-green);
+  color: var(--neon-green);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto hover del botón: se llena de verde */
+.btn-primary:hover {
+  background: var(--neon-green);
+  color: var(--true-white);
+  box-shadow: var(--shadow-neon-strong);
+  transform: translateY(-2px);
+}
+
+/* Efecto de brillo al pasar el mouse (pseudo-elemento) */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(57, 255, 20, 0.2),
+    transparent
+  );
+  transition: left var(--transition-slow);
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+/* Efecto glassmorphism (vidrio esmerilado) */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-green);
+}
+
+
+/* ============================================================================
+   5. ANIMACIONES (@keyframes)
+   ============================================================================
+   Las animaciones CSS se definen con @keyframes y se aplican con
+   la propiedad "animation". Cada @keyframes define los estados
+   inicial y final (o intermedios) de una animación.
+   ============================================================================ */
+
+/* Aparición suave desde abajo */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición suave desde la izquierda */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Aparición suave desde la derecha */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Aparición simple (solo opacidad) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Pulso suave (para elementos que necesitan atención) */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Brillo que recorre un elemento */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Flotación suave (para elementos decorativos) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Rotación del brillo del borde */
+@keyframes borderGlow {
+  0%, 100% { border-color: var(--border-green); }
+  50% { border-color: var(--border-green-hover); }
+}
+
+/* Clase para aplicar animación de entrada */
+.animate-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+
+/* ============================================================================
+   6. SCROLLBAR PERSONALIZADO
+   ============================================================================
+   Personalizamos la barra de scroll del navegador para que combine
+   con nuestro tema oscuro y verde neón.
+   
+   Nota: Esto solo funciona en navegadores basados en Webkit (Chrome, Edge, Safari).
+   Firefox usa propiedades diferentes (scrollbar-color, scrollbar-width).
+   ============================================================================ */
+
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green-dim);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-dark) var(--bg-dark);
+}
+
+
+/* ============================================================================
+   7. MEDIA QUERIES — Responsive Design
+   ============================================================================
+   Los media queries adaptan los estilos según el tamaño de la pantalla.
+   Usamos un enfoque "desktop-first": diseñamos para escritorio y luego
+   ajustamos para pantallas más pequeñas.
+   
+   Breakpoints:
+   - 1024px: Tablets en landscape
+   - 768px: Tablets en portrait
+   - 480px: Móviles
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: var(--text-2xl);
+    letter-spacing: 2px;
+  }
+
+  .section-subtitle {
+    font-size: var(--text-base);
+    padding: 0 var(--space-4);
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: var(--text-xl);
+    letter-spacing: 1px;
+  }
+}

@@ -1,0 +1,386 @@
+/**
+ * ============================================================================
+ * MotoModal.css — Estilos del modal de detalles
+ * ============================================================================
+ */
+
+/* ============================================================================
+   BACKDROP — Fondo oscuro semitransparente
+   ============================================================================
+   Cubre toda la pantalla cuando el modal está abierto.
+   - position: fixed → Se queda fijo respecto a la ventana (no al contenido)
+   - inset: 0 → Shorthand para top: 0; right: 0; bottom: 0; left: 0
+   - z-index alto → Se muestra por encima de todo
+   - display: flex → Centra el modal horizontal y verticalmente
+   ============================================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-modal);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  animation: fadeIn 0.3s ease;
+}
+
+
+/* ============================================================================
+   MODAL — El panel de contenido
+   ============================================================================ */
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-2xl);
+  width: 100%;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: fadeInUp 0.4s ease;
+  box-shadow: 
+    0 0 40px rgba(57, 255, 20, 0.1),
+    0 25px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Scrollbar del modal */
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: var(--gray-dark);
+  border-radius: var(--radius-full);
+}
+
+
+/* ============================================================================
+   BOTÓN CERRAR
+   ============================================================================ */
+.modal__close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-full);
+  color: var(--gray-light);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  z-index: 10;
+}
+
+.modal__close:hover {
+  background: var(--neon-green);
+  color: var(--bg-dark);
+  border-color: var(--neon-green);
+  transform: rotate(90deg);
+}
+
+
+/* ============================================================================
+   BODY DEL MODAL — Layout 2 columnas
+   ============================================================================ */
+.modal__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+
+/* ============================================================================
+   COLUMNA IZQUIERDA — Imagen + Colores
+   ============================================================================ */
+.modal__left {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border-right: 1px solid var(--gray-dark);
+}
+
+.modal__image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fondo dinámico desenfocado (efecto cinemático) */
+.modal__image-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px) brightness(0.9);
+  z-index: 0;
+  transition: background-image 0.5s ease;
+}
+
+/* Imagen de la moto con animación al cambiar de color */
+.modal__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  animation: fadeIn 0.5s ease;
+  box-shadow: 0 0 30px rgba(0,0,0,0.15);
+}
+
+/* Etiqueta del color sobre la imagen */
+.modal__color-label {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  color: var(--neon-green);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+
+/* ============================================================================
+   SELECTOR DE COLORES
+   ============================================================================ */
+.modal__colors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modal__colors-title {
+  font-size: var(--text-sm);
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.modal__color-swatches {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Cada swatch de color */
+.modal__color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--gray-dark);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.modal__color-swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--white);
+}
+
+/* Swatch activo — borde verde con brillo */
+.modal__color-swatch--active {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 15px var(--neon-green-glow);
+  transform: scale(1.15);
+}
+
+/* Checkmark del color seleccionado */
+.modal__color-check {
+  font-size: var(--text-sm);
+  color: var(--white-pure);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  font-weight: 700;
+}
+
+
+/* ============================================================================
+   COLUMNA DERECHA — Información
+   ============================================================================ */
+.modal__right {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow-y: auto;
+}
+
+
+/* ============================================================================
+   HEADER (nombre + tagline + precio)
+   ============================================================================ */
+.modal__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.modal__name {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.modal__tagline {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  color: var(--neon-green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: none;
+}
+
+.modal__price {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: 900;
+  color: var(--neon-green);
+  text-shadow: none;
+  margin-top: var(--space-2);
+}
+
+
+/* ============================================================================
+   SECCIONES (descripción y specs)
+   ============================================================================ */
+.modal__section-title {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--neon-green);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border-green);
+}
+
+.modal__text {
+  color: var(--gray-light);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+}
+
+
+/* ============================================================================
+   GRID DE ESPECIFICACIONES
+   ============================================================================ */
+.modal__specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.modal__spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: rgba(57, 255, 20, 0.03);
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.modal__spec-item:hover {
+  background: rgba(57, 255, 20, 0.08);
+  border-color: var(--border-green-hover);
+}
+
+.modal__spec-label {
+  font-size: var(--text-xs);
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal__spec-value {
+  font-size: var(--text-sm);
+  color: var(--white);
+  font-weight: 600;
+}
+
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: var(--space-3);
+    align-items: flex-start;
+    padding-top: var(--space-10);
+  }
+
+  .modal {
+    max-height: 85vh;
+    border-radius: var(--radius-xl);
+  }
+
+  .modal__body {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__left {
+    border-right: none;
+    border-bottom: 1px solid var(--gray-dark);
+    padding: var(--space-6);
+  }
+
+  .modal__right {
+    padding: var(--space-6);
+  }
+
+  .modal__name {
+    font-size: var(--text-2xl);
+  }
+
+  .modal__price {
+    font-size: var(--text-3xl);
+  }
+
+  .modal__specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal__left {
+    padding: var(--space-4);
+  }
+
+  .modal__right {
+    padding: var(--space-4);
+  }
+
+  .modal__name {
+    font-size: var(--text-xl);
+  }
+
+  .modal__price {
+    font-size: var(--text-2xl);
+  }
+}

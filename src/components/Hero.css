@@ -1,0 +1,249 @@
+/**
+ * ============================================================================
+ * Hero.css — Estilos del carrusel principal
+ * ============================================================================
+ * 
+ * El carrusel usa un enfoque de "sliding window":
+ * - Un contenedor fijo que muestra una imagen a la vez
+ * - Un track interno que se desplaza horizontalmente
+ * - Transiciones CSS suaves para el movimiento
+ * ============================================================================
+ */
+
+/* ============================================================================
+   CONTENEDOR PRINCIPAL DEL HERO
+   ============================================================================
+   position: relative → Los hijos con position: absolute se posicionan
+   respecto a este contenedor.
+   
+   height: 100vh → Ocupa toda la altura de la ventana del navegador.
+   overflow: hidden → Oculta las imágenes que están fuera del área visible.
+   ============================================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+
+/* ============================================================================
+   TRACK — La "cinta" que contiene todas las imágenes
+   ============================================================================
+   display: flex → Coloca las imágenes en fila horizontal.
+   width: calc(100% * N) → Ancho total = ancho de ventana × número de imágenes.
+   transition → Animación suave al cambiar de imagen.
+   
+   El movimiento se controla desde React con style={{ transform: translateX }}
+   ============================================================================ */
+.hero__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* cubic-bezier personalizado para una transición más natural */
+}
+
+
+/* ============================================================================
+   CADA SLIDE (contiene una imagen)
+   ============================================================================
+   min-width: 100% → Cada slide ocupa exactamente el ancho de la ventana.
+   flex-shrink: 0 → Evita que flexbox comprima las imágenes.
+   ============================================================================ */
+.hero__slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden; /* Evita que el fondo desenfocado se salga de los bordes */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fondo dinámico desenfocado (efecto cinemático) */
+.hero__slide-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px) brightness(0.85); /* Desenfoque fuerte y un poco más claro para el tema */
+  z-index: 0;
+}
+
+/* Imagen de fondo del slide */
+.hero__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ajusta la imagen sin recortar, manteniéndola centrada */
+  object-position: center;
+  z-index: 1; /* Por encima del fondo desenfocado */
+  box-shadow: 0 0 30px rgba(0,0,0,0.15); /* Sombra suave para separar la imagen del fondo */
+}
+
+/* Overlay oscuro semitransparente sobre la imagen */
+.hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent; /* Se eliminó la opacidad oscura a petición del usuario para que las imágenes se vean con su brillo original */
+}
+
+
+/* ============================================================================
+   CONTENIDO SUPERPUESTO (texto + CTA)
+   ============================================================================
+   position: absolute → Flota sobre las imágenes.
+   transform + top/left → Centra el contenido exactamente en el medio.
+   z-index → Se muestra por encima del overlay.
+   ============================================================================ */
+.hero__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  width: 90%;
+  max-width: 800px;
+}
+
+/* Subtítulo animado */
+.hero__subtitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: var(--white-pure);
+  margin-bottom: var(--space-5);
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.9), 
+    0 2px 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Título principal "ECO BIKER" */
+.hero__title {
+  font-size: var(--text-6xl);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: var(--space-6);
+  animation: fadeInUp 1s ease;
+}
+
+.hero__title-eco {
+  color: var(--neon-green-dim);
+  text-shadow: 
+    0 0 4px rgba(0, 201, 167, 0.3);
+  display: block;
+}
+
+.hero__title-biker {
+  color: var(--true-white);
+  display: block;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.8); /* Sombra para legibilidad en fondos blancos */
+}
+
+/* Descripción */
+.hero__description {
+  font-size: var(--text-lg);
+  color: var(--true-white);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8); /* Sombra para legibilidad */
+  margin-bottom: var(--space-8);
+  line-height: 1.8;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Botón CTA */
+.hero__cta {
+  animation: fadeInUp 1.2s ease;
+}
+
+.hero__cta-arrow {
+  transition: transform var(--transition-base);
+  display: inline-block;
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translateX(5px);
+}
+
+
+/* ============================================================================
+   DOTS DE NAVEGACIÓN
+   ============================================================================
+   Puntos en la parte inferior para navegar entre imágenes.
+   ============================================================================ */
+.hero__dots {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-3);
+  z-index: 2;
+}
+
+/* Cada dot */
+.hero__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--neon-green);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+}
+
+.hero__dot:hover {
+  background: rgba(57, 255, 20, 0.3);
+}
+
+/* Dot activo — relleno verde con brillo */
+.hero__dot--active {
+  background: var(--neon-green);
+  box-shadow: 0 0 10px rgba(0, 201, 167, 0.4);
+  transform: scale(1.2);
+}
+
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--text-xs);
+    letter-spacing: 4px;
+  }
+
+  .hero__description {
+    font-size: var(--text-base);
+  }
+
+  .hero__dots {
+    bottom: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: var(--text-3xl);
+  }
+
+  .hero__description {
+    font-size: var(--text-sm);
+  }
+}

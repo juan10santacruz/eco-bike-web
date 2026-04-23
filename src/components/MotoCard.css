@@ -1,0 +1,244 @@
+/**
+ * ============================================================================
+ * MotoCard.css — Estilos de la tarjeta de motocicleta
+ * ============================================================================
+ */
+
+/* ============================================================================
+   TARJETA PRINCIPAL
+   ============================================================================
+   La tarjeta tiene:
+   - Fondo oscuro con borde verde sutil
+   - Efecto de elevación (transform + shadow) al hacer hover
+   - Cursor pointer para indicar que es clickeable
+   - overflow: hidden para que la imagen no se salga con los border-radius
+   ============================================================================ */
+.moto-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+/* Hover: la tarjeta se eleva y brilla */
+.moto-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-green-hover);
+  box-shadow: 
+    0 0 30px rgba(57, 255, 20, 0.15),
+    0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Focus visible para accesibilidad (navegación con teclado) */
+.moto-card:focus-visible {
+  outline: 2px solid var(--neon-green);
+  outline-offset: 4px;
+}
+
+
+/* ============================================================================
+   CONTENEDOR DE IMAGEN
+   ============================================================================ */
+.moto-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: var(--bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.moto-card__image-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(25px) brightness(0.9);
+  z-index: 0;
+  transition: background-image var(--transition-base);
+}
+
+.moto-card__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  transition: transform var(--transition-slow);
+}
+
+/* La imagen se agranda sutilmente al hacer hover */
+.moto-card:hover .moto-card__image {
+  transform: scale(1.08);
+}
+
+
+/* ============================================================================
+   BADGE (Etiqueta del tagline)
+   ============================================================================ */
+.moto-card__badge {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  background: var(--white-pure); /* Fondo oscuro (casi negro) para máximo contraste */
+  border: 1px solid var(--neon-green-dim);
+  color: var(--true-white); /* Texto blanco para legibilidad total */
+  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra para resaltar */
+  z-index: 2;
+}
+
+
+/* ============================================================================
+   OVERLAY DE HOVER
+   ============================================================================
+   Aparece al pasar el mouse sobre la tarjeta.
+   Muestra "Ver detalles" con una flecha animada.
+   ============================================================================ */
+.moto-card__hover-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-6) var(--space-4);
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-base);
+  z-index: 2;
+}
+
+.moto-card:hover .moto-card__hover-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.moto-card__hover-text {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--neon-green);
+}
+
+.moto-card__hover-icon {
+  color: var(--neon-green);
+  font-size: var(--text-lg);
+  transition: transform var(--transition-base);
+}
+
+.moto-card:hover .moto-card__hover-icon {
+  transform: translateX(5px);
+}
+
+
+/* ============================================================================
+   INFORMACIÓN DE LA MOTO
+   ============================================================================ */
+.moto-card__info {
+  padding: var(--space-6);
+}
+
+.moto-card__name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  letter-spacing: 1px;
+}
+
+
+/* ============================================================================
+   PREVIEW DE SPECS (Autonomía y velocidad)
+   ============================================================================ */
+.moto-card__specs-preview {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.moto-card__spec {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--gray-light);
+}
+
+.moto-card__spec-icon {
+  font-size: var(--text-base);
+}
+
+
+/* ============================================================================
+   FOOTER DE LA TARJETA (precio + dots de color)
+   ============================================================================ */
+.moto-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--gray-dark);
+}
+
+.moto-card__price {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--neon-green);
+  text-shadow: none; /* Quitamos brillo neón para diseño limpio */
+}
+
+/* Dots de colores disponibles */
+.moto-card__colors {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.moto-card__color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--gray-dark);
+  transition: all var(--transition-fast);
+}
+
+.moto-card__color-dot:hover {
+  transform: scale(1.3);
+  border-color: var(--white);
+}
+
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 768px) {
+  .moto-card__image-wrapper {
+    height: 200px;
+  }
+
+  .moto-card__name {
+    font-size: var(--text-lg);
+  }
+
+  .moto-card__price {
+    font-size: var(--text-xl);
+  }
+}

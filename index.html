@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- ====================================================================
+      META VIEWPORT: Hace que la página sea responsive en dispositivos móviles.
+      "width=device-width" ajusta el ancho al dispositivo.
+      "initial-scale=1.0" establece el zoom inicial en 100%.
+    ==================================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ====================================================================
+      META DESCRIPTION: Importante para SEO. Los motores de búsqueda muestran
+      esta descripción en los resultados de búsqueda.
+    ==================================================================== -->
+    <meta name="description" content="Eco Biker - Motos eléctricas del futuro. Descubre nuestra línea de motocicletas eléctricas con tecnología de punta, diseño futurista y rendimiento excepcional." />
+    <meta name="keywords" content="motos eléctricas, eco biker, motocicletas eléctricas, transporte sostenible, vehículos eléctricos" />
+    <meta name="author" content="Eco Biker" />
+
+    <!-- ====================================================================
+      FAVICON: El ícono que aparece en la pestaña del navegador.
+      Usamos un emoji de rayo como favicon SVG inline.
+    ==================================================================== -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+
+    <!-- ====================================================================
+      GOOGLE FONTS: Cargamos las fuentes que usaremos en toda la aplicación.
+      - Orbitron: Fuente futurista para títulos (inspirada en ciencia ficción)
+      - Inter: Fuente limpia y legible para texto general
+      
+      "display=swap" permite que el texto sea visible mientras cargan las fuentes,
+      mejorando el rendimiento percibido.
+    ==================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <title>Eco Biker | Motos Eléctricas del Futuro</title>
+  </head>
+  <body>
+    <!-- ====================================================================
+      DIV ROOT: Este es el contenedor donde React "montará" toda la aplicación.
+      React toma el control de este div y renderiza todos los componentes dentro.
+      Es el punto de entrada de nuestra aplicación React.
+    ==================================================================== -->
+    <div id="root"></div>
+
+    <!-- ====================================================================
+      SCRIPT TYPE MODULE: Vite usa módulos ES nativos del navegador.
+      Esto permite usar "import/export" directamente sin necesidad de un
+      bundler tradicional durante el desarrollo.
+    ==================================================================== -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

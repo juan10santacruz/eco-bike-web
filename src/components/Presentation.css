@@ -1,0 +1,228 @@
+/**
+ * ============================================================================
+ * Presentation.css — Estilos de la sección "Quiénes Somos"
+ * ============================================================================
+ */
+
+/* Sección principal con padding vertical generoso */
+.presentation {
+  padding: var(--space-24) 0;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea decorativa superior con degradado */
+.presentation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-green),
+    transparent
+  );
+}
+
+
+/* ============================================================================
+   GRID — Layout de 2 columnas
+   ============================================================================
+   display: grid → Sistema de layout más poderoso que flexbox para 2D.
+   grid-template-columns: 1fr 1fr → Dos columnas del mismo ancho.
+   En mobile se convierte en una sola columna.
+   ============================================================================ */
+.presentation__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+
+/* ============================================================================
+   COLUMNA DE TEXTO
+   ============================================================================ */
+.presentation__text {
+  animation: fadeInLeft 0.8s ease;
+}
+
+.presentation__heading {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-6);
+  line-height: 1.3;
+}
+
+.presentation__paragraph {
+  color: var(--gray-light);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+
+/* ============================================================================
+   ESLOGAN — Cita destacada con borde verde
+   ============================================================================ */
+.presentation__slogan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-8) 0;
+  padding: var(--space-6);
+  border-left: 3px solid var(--neon-green);
+  background: var(--neon-green-subtle);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.presentation__slogan-icon {
+  font-size: var(--text-4xl);
+  animation: float 3s ease-in-out infinite;
+}
+
+.presentation__slogan-text {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--neon-green);
+  font-style: italic;
+  letter-spacing: 1px;
+  text-shadow: 0 0 20px var(--neon-green-glow);
+}
+
+
+/* ============================================================================
+   ESTADÍSTICAS — 3 números clave
+   ============================================================================ */
+.presentation__stats {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.presentation__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.presentation__stat-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 800;
+}
+
+.presentation__stat-label {
+  font-size: var(--text-xs);
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+/* ============================================================================
+   COLUMNA DE VIDEO
+   ============================================================================ */
+.presentation__media {
+  animation: fadeInRight 0.8s ease;
+}
+
+/* Contenedor del video con aspect ratio 16:9 */
+.presentation__video-wrapper {
+  position: relative;
+  width: 100%;
+  /* Truco del padding-top para mantener aspect ratio 16:9 */
+  /* (9 / 16) × 100 = 56.25% */
+  padding-top: 56.25%;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--border-green);
+  box-shadow: 
+    0 0 30px rgba(57, 255, 20, 0.1),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  transition: all var(--transition-base);
+}
+
+.presentation__video-wrapper:hover {
+  border-color: var(--border-green-hover);
+  box-shadow: 
+    0 0 40px rgba(57, 255, 20, 0.2),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* El iframe del video se posiciona absolutamente dentro del wrapper */
+.presentation__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Texto debajo del video */
+.presentation__video-caption {
+  text-align: center;
+  color: var(--gray);
+  font-size: var(--text-sm);
+  margin-top: var(--space-4);
+  letter-spacing: 1px;
+}
+
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .presentation__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .presentation__text {
+    order: 1; /* Texto primero */
+  }
+
+  .presentation__media {
+    order: 2; /* Video después */
+  }
+}
+
+@media (max-width: 768px) {
+  .presentation {
+    padding: var(--space-16) 0;
+  }
+
+  .presentation__heading {
+    font-size: var(--text-2xl);
+  }
+
+  .presentation__stats {
+    justify-content: center;
+  }
+
+  .presentation__stat-number {
+    font-size: var(--text-2xl);
+  }
+
+  .presentation__slogan {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .presentation__slogan-text {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .presentation__stats {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}
